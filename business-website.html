@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxora — Premium Quality, Delivered to You</title>
+  <meta name="description" content="Luxora offers premium quality products with guaranteed satisfaction, free delivery, and 24/7 support. Order easily via WhatsApp." />
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luxora — Premium Quality, Delivered to You" />
+  <meta property="og:description" content="Shop premium products with free delivery, quality guarantee, and instant WhatsApp ordering." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=80" />
+  <meta property="og:url" content="https://luxora.store" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================
+       TOKENS & RESET
+    ============================ */
+    :root {
+      --navy:       #0D1B2A;
+      --slate:      #1E2D3D;
+      --slate-mid:  #2A3F54;
+      --teal:       #00C9A7;
+      --teal-dark:  #00A88A;
+      --white:      #F8F9FA;
+      --muted:      #8899AA;
+      --card-bg:    #162232;
+      --radius:     14px;
+      --radius-sm:  8px;
+      --shadow:     0 8px 32px rgba(0,0,0,0.28);
+      --transition: 0.32s cubic-bezier(0.4,0,0.2,1);
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================
+       UTILITIES
+    ============================ */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .teal { color: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--navy);
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,201,167,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+    }
+    .btn-wa:hover {
+      background: #1ebe59;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(37,211,102,0.4);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-top: 12px;
+    }
+
+    /* fade-up animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================
+       NAVBAR
+    ============================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0;
+      transition: background 0.35s, box-shadow 0.35s, padding 0.35s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      transition: padding 0.35s;
+    }
+
+    #navbar.scrolled .nav-inner { padding: 14px 0; }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(248,249,250,0.75);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+      transform-origin: left;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(13,27,42,0.98);
+      backdrop-filter: blur(18px);
+      padding: 0 24px 24px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 14px 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(248,249,250,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--teal); }
+    .mobile-nav .btn { margin-top: 16px; justify-content: center; }
+
+    /* ============================
+       HERO
+    ============================ */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--navy) 55%, var(--slate-mid) 100%);
+      z-index: 0;
+    }
+
+    /* Diagonal accent slash */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      right: -5%;
+      top: -10%;
+      width: 55%;
+      height: 130%;
+      background: linear-gradient(160deg, rgba(0,201,167,0.06) 0%, rgba(0,201,167,0.02) 100%);
+      clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 0 80px 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-title .accent-line {
+      color: var(--teal);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(248,249,250,0.65);
+      max-width: 440px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 0 60px 40px;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 2px solid rgba(0,201,167,0.2);
+      border-radius: calc(var(--radius) + 16px);
+      z-index: 0;
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      position: relative;
+      z-index: 1;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--teal);
+      color: var(--navy);
+      padding: 16px 22px;
+      border-radius: var(--radius);
+      z-index: 3;
+      box-shadow: 0 8px 24px rgba(0,201,167,0.4);
+    }
+    .hero-badge strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .hero-badge span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    /* ============================
+       FEATURES
+    ============================ */
+    #features {
+      padding: 100px 0;
+      background: var(--slate);
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .features-header .section-sub { margin: 12px auto 0; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: rgba(0,201,167,0.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ============================
+       PRODUCTS
+    ============================ */
+    #products {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+
+    .products-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      border-color: rgba(0,201,167,0.2);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    .product-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .product-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-top: 8px;
+    }
+
+    .product-card .btn {
+      margin-top: 16px;
+      justify-content: center;
+      width: 100%;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ============================
+       ABOUT
+    ============================ */
+    #about {
+      padding: 100px 0;
+      background: var(--slate);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .about-image-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 65%;
+      height: 65%;
+      border: 2px solid rgba(0,201,167,0.25);
+      border-radius: var(--radius);
+      z-index: -1;
+    }
+
+    .about-content {}
+
+    .about-content .section-sub { max-width: none; }
+
+    .about-features {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .about-feat-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: rgba(0,201,167,0.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .about-feat-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .about-feat-text span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ============================
+       TESTIMONIALS
+    ============================ */
+    #testimonials {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .testimonials-header .section-sub { margin: 12px auto 0; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .testi-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .testi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,201,167,0.2);
+      box-shadow: var(--shadow);
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 4px;
+      color: #FBBF24;
+      font-size: 1rem;
+    }
+
+    .testi-quote {
+      font-size: 0.95rem;
+      color: rgba(248,249,250,0.8);
+      line-height: 1.75;
+      font-style: italic;
+      flex: 1;
+    }
+    .testi-quote::before { content: '"'; font-size: 2rem; color: var(--teal); line-height: 0; vertical-align: -0.35em; margin-right: 4px; }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(0,201,167,0.3);
+    }
+
+    .testi-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .testi-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: #080F18;
+      padding: 72px 0 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 14px; }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .social-link:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      font-size: 0.87rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--teal); }
+
+    .footer-contact p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .footer-contact p span:first-child { flex-shrink: 0; font-size: 1rem; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .footer-bottom a { color: var(--teal); }
+
+    /* ============================
+       FLOATING WA BUTTON
+    ============================ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+      transition: var(--transition);
+      cursor: pointer;
+      animation: wa-pulse 2.5s infinite;
+    }
+    .wa-float:hover {
+      background: #1ebe59;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(37,211,102,0.6);
+    }
+    .wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 8px 44px rgba(37,211,102,0.75); }
+    }
+
+    .wa-float-label { display: block; }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 90px; }
+      .hero-image-wrap { display: none; }
+      .hero-content { padding: 60px 0; }
+      .hero-stats { gap: 28px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-image-wrap img { height: 320px; }
+      .about-image-wrap::after { display: none; }
+
+      .nav-links, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .products-header { flex-direction: column; align-items: flex-start; }
+      .wa-float-label { display: none; }
+      .wa-float { padding: 14px; border-radius: 50%; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 400px) {
+      .container { padding: 0 16px; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       NAVBAR
+  ============================ -->
+  <header id="navbar">
+    <div class="container">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a href="#hero" class="nav-logo">Lux<span>ora</span></a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#features">Why Us</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <a href="https://wa.me/923001234567?text=Hello!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-wa" aria-label="Contact on WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Us
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#features">Why Us</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/923001234567?text=Hello!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================
+         HERO
+    ============================ -->
+    <section id="hero" aria-label="Hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="container" style="display:contents;">
+        <div class="hero-content container reveal">
+          <p class="hero-eyebrow">Premium Quality Products</p>
+          <h1 class="hero-title">
+            Elevate Your
+            <span class="accent-line">Everyday Living</span>
+            With Luxora
+          </h1>
+          <p class="hero-sub">Hand-curated premium products delivered straight to your door. Quality you can feel, prices that make sense — order instantly on WhatsApp.</p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Browse Products
+            </a>
+            <a href="https://wa.me/923001234567?text=Hello!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Order on WhatsApp
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">12K+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Products</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap reveal" style="transition-delay:0.15s;">
+          <div class="hero-img-frame">
+            <img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=960&q=80"
+              alt="Premium luxury watch product showcase"
+              loading="eager"
+              width="480" height="520"
+            />
+            <div class="hero-badge">
+              <strong>Free</strong>
+              <span>Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         FEATURES
+    ============================ -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="features-header reveal">
+          <p class="section-label">Why Choose Luxora</p>
+          <h2 class="section-title" id="features-heading">The Luxora Difference</h2>
+          <p class="section-sub">We don't just sell products — we deliver an experience built on trust, quality, and care.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🚚</div>
+            <h3 class="feature-title">Free Delivery</h3>
+            <p class="feature-desc">Every order ships free, no minimum spend. We bring premium directly to your doorstep, across the country.</p>
+          </article>
+          <article class="feature-card reveal" style="transition-delay:.08s">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3 class="feature-title">Quality Guaranteed</h3>
+            <p class="feature-desc">Every item passes our rigorous quality check. Not satisfied? We offer a full refund — no questions asked.</p>
+          </article>
+          <article class="feature-card reveal" style="transition-delay:.16s">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3 class="feature-title">Instant WhatsApp Orders</h3>
+            <p class="feature-desc">No complicated checkout. Just tap the button, message us, and your order is on its way within hours.</p>
+          </article>
+          <article class="feature-card reveal" style="transition-delay:.24s">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3 class="feature-title">24/7 Support</h3>
+            <p class="feature-desc">Our team is always available. Real humans, real help — anytime you need us, we're just a message away.</p>
+          </article>
+          <article class="feature-card reveal" style="transition-delay:.32s">
+            <div class="feature-icon" aria-hidden="true">🎁</div>
+            <h3 class="feature-title">Premium Packaging</h3>
+            <p class="feature-desc">Every product is carefully packed in beautiful, eco-friendly packaging. Unboxing should feel special.</p>
+          </article>
+          <article class="feature-card reveal" style="transition-delay:.40s">
+            <div class="feature-icon" aria-hidden="true">💳</div>
+            <h3 class="feature-title">Flexible Payments</h3>
+            <p class="feature-desc">Cash on delivery, bank transfer, Easypaisa, JazzCash — we work with the payment method that works for you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         PRODUCTS
+    ============================ -->
+    <section id="products" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="products-header">
+          <div class="reveal">
+            <p class="section-label">Our Collection</p>
+            <h2 class="section-title" id="products-heading">Bestselling Products</h2>
+          </div>
+          <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20see%20your%20full%20catalog." target="_blank" rel="noopener noreferrer" class="btn btn-outline reveal">View Full Catalog →</a>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card reveal">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Premium Chronograph Watch" loading="lazy" width="600" height="220" />
+              <span class="product-badge">Bestseller</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Chronograph Watch</h3>
+              <p class="product-desc">Precision-engineered timepiece with sapphire crystal glass and genuine leather strap.</p>
+              <div class="product-price">Rs. 4,500</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Chronograph%20Watch." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="transition-delay:.1s">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&q=80" alt="Luxury Skincare Set" loading="lazy" width="600" height="220" />
+              <span class="product-badge">New</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Luxury Skincare Set</h3>
+              <p class="product-desc">A complete 5-piece skincare routine with natural extracts for radiant, healthy-looking skin.</p>
+              <div class="product-price">Rs. 2,800</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Luxury%20Skincare%20Set." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="transition-delay:.2s">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="Premium Running Shoes" loading="lazy" width="600" height="220" />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Performance Sneakers</h3>
+              <p class="product-desc">Engineered for comfort and style. Breathable mesh upper with responsive cushioning sole.</p>
+              <div class="product-price">Rs. 5,200</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Performance%20Sneakers." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="transition-delay:.3s">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80" alt="Wireless Headphones" loading="lazy" width="600" height="220" />
+              <span class="product-badge">Hot 🔥</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Pro Wireless Headphones</h3>
+              <p class="product-desc">40-hour battery, active noise cancellation, and studio-grade sound. Your ears deserve better.</p>
+              <div class="product-price">Rs. 7,500</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Pro%20Wireless%20Headphones." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="transition-delay:.4s">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Leather Wallet" loading="lazy" width="600" height="220" />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Slim Leather Wallet</h3>
+              <p class="product-desc">Full-grain genuine leather with RFID protection. Minimal design, maximum elegance.</p>
+              <div class="product-price">Rs. 1,800</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Slim%20Leather%20Wallet." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card reveal" style="transition-delay:.5s">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=80" alt="Premium Coffee Set" loading="lazy" width="600" height="220" />
+              <span class="product-badge">Gift Set</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Artisan Coffee Kit</h3>
+              <p class="product-desc">Premium single-origin beans, a hand grinder, and a pour-over set. The perfect gift for coffee lovers.</p>
+              <div class="product-price">Rs. 3,400</div>
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20order%20the%20Artisan%20Coffee%20Kit." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order via WhatsApp
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         ABOUT
+    ============================ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrap reveal">
+            <img
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80"
+              alt="Luxora team working in our warehouse"
+              loading="lazy"
+              width="900" height="480"
+            />
+          </div>
+
+          <div class="about-content reveal" style="transition-delay:.15s">
+            <p class="section-label">Our Story</p>
+            <h2 class="section-title" id="about-heading">Built on Trust, Driven by Quality</h2>
+            <p class="section-sub" style="max-width:none; margin-top:16px;">
+              Luxora started in 2020 with a simple belief: everyone deserves access to premium products without the premium hassle. We were tired of long checkouts, unreliable deliveries, and faceless stores. So we built something different.
+            </p>
+            <p class="section-sub" style="max-width:none; margin-top:12px;">
+              Today, over 12,000 happy customers trust us for their everyday essentials and gifting needs. We personally curate every product, test it ourselves, and only stock what we'd proudly give to our own families.
+            </p>
+
+            <div class="about-features">
+              <div class="about-feat-item">
+                <div class="about-feat-icon" aria-hidden="true">✅</div>
+                <div class="about-feat-text">
+                  <strong>Hand-Picked Every Time</strong>
+                  <span>Every product is sourced directly from verified manufacturers — no middlemen, no compromises.</span>
+                </div>
+              </div>
+              <div class="about-feat-item">
+                <div class="about-feat-icon" aria-hidden="true">📦</div>
+                <div class="about-feat-text">
+                  <strong>Same-Day Dispatch</strong>
+                  <span>Orders placed before 2 PM are dispatched the same day, straight from our Lahore warehouse.</span>
+                </div>
+              </div>
+              <div class="about-feat-item">
+                <div class="about-feat-icon" aria-hidden="true">🤝</div>
+                <div class="about-feat-text">
+                  <strong>A Team That Cares</strong>
+                  <span>We're a small, passionate team. When you message us, a real person replies — not a bot.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 36px;">
+              <a href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20know%20more%20about%20Luxora." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Chat With Our Team →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================
+         TESTIMONIALS
+    ============================ -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="testimonials-header reveal">
+          <p class="section-label">Customer Reviews</p>
+          <h2 class="section-title" id="testimonials-heading">What Our Customers Say</h2>
+          <p class="section-sub">Don't take our word for it — here's what real customers have to say about their Luxora experience.</p>
+        </div>
+        <div class="testimonials-grid">
+
+          <article class="testi-card reveal">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-quote">I ordered the watch as a birthday gift for my husband. The packaging was gorgeous, delivery was same-day, and the quality blew us both away. Will definitely order again!</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Aisha R." class="testi-avatar" loading="lazy" width="46" height="46" />
+              <div>
+                <div class="testi-name">Aisha R.</div>
+                <div class="testi-role">Lahore, Pakistan</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card reveal" style="transition-delay:.12s">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-quote">Super fast response on WhatsApp, the team helped me pick the right size sneakers and they arrived the next morning. This is how online shopping should always feel.</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Usman K." class="testi-avatar" loading="lazy" width="46" height="46" />
+              <div>
+                <div class="testi-name">Usman K.</div>
+                <div class="testi-role">Karachi, Pakistan</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card reveal" style="transition-delay:.24s">
+            <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testi-quote">Ordered the skincare set for my sister and she absolutely loved it. High quality ingredients, beautiful packaging, and the team threw in a free gift note. 10/10 experience!</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sara M." class="testi-avatar" loading="lazy" width="46" height="46" />
+              <div>
+                <div class="testi-name">Sara M.</div>
+                <div class="testi-role">Islamabad, Pakistan</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
+  <footer id="contact" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="nav-logo">Lux<span>ora</span></div>
+          <p>Premium products, delivered with care. Your satisfaction is our highest priority. We're just a WhatsApp message away.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a class="social-link" href="#" aria-label="Facebook">f</a>
+            <a class="social-link" href="#" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a class="social-link" href="#" aria-label="Twitter/X">𝕏</a>
+            <a class="social-link" href="#" aria-label="TikTok">▶</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul role="list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Why Us</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <ul role="list">
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <h4>Contact Us</h4>
+          <p>
+            <span>📍</span>
+            <span>Shop #12, Liberty Market, Gulberg III, Lahore, Pakistan</span>
+          </p>
+          <p>
+            <span>📞</span>
+            <span><a href="tel:+923001234567" style="color:var(--teal)">+92 300 1234567</a></span>
+          </p>
+          <p>
+            <span>✉️</span>
+            <span><a href="mailto:hello@luxora.store" style="color:var(--teal)">hello@luxora.store</a></span>
+          </p>
+          <p>
+            <span>⏰</span>
+            <span>Mon – Sat, 9 AM – 9 PM</span>
+          </p>
+          <div style="margin-top:16px;">
+            <a href="https://wa.me/923001234567?text=Hi!%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="padding:12px 20px; font-size:0.85rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Luxora. All rights reserved. Made with ❤️ in Pakistan.</p>
+        <p>Designed for <a href="#">Luxora Store</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================
+       FLOATING WA BUTTON
+  ============================ -->
+  <a
+    href="https://wa.me/923001234567?text=Hi!%20I%20have%20a%20question%20about%20your%20products."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-float-label">Chat with us</span>
+  </a>
+
+  <!-- ============================
+       JAVASCRIPT
+  ============================ -->
+  <script>
+    // --- Sticky navbar scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // --- Hamburger / mobile nav ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile nav on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // --- Scroll reveal ---
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // --- Smooth scroll for anchor links ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = navbar.offsetHeight + 8;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // --- Respect reduced motion ---
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+
+</body>
+</html>
